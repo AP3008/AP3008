@@ -70,13 +70,25 @@
   
 </div>
 
-<h3 align="center"><strong>Featured Open Source contributions</strong></h3>
+<h3 align="center"><strong>Notable Open Source Contributions</strong></h3>
 
 <div align="center">
-  
+
 | Project | Contribution | Pull Request |
 | :--- | :--- | :--- |
-| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Bug submitting input method in topic field | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590) | 
+| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Bug submitting input method in topic field | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590) |
+
+</div>
+
+<h3 align="center"><strong>Recent Open Source PRs</strong></h3>
+
+<div align="center">
+
+<!-- RECENT_PRS:START -->
+
+_Automatically updated daily with my 5 most recent open source pull requests._
+
+<!-- RECENT_PRS:END -->
 
 </div>
 
