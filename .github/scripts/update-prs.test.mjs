@@ -20,37 +20,44 @@ old content
 <p align="center">Footer</p>
 `;
 
+function makePr(overrides = {}) {
+  const owner = overrides.owner ?? "external-org";
+  const repo = overrides.repo ?? "project";
+  const number = overrides.number ?? 1;
+  return {
+    title: overrides.title ?? "Improve docs",
+    number,
+    url: `https://github.com/${owner}/${repo}/pull/${number}`,
+    state: overrides.state ?? "MERGED",
+    repository: {
+      name: repo,
+      nameWithOwner: `${owner}/${repo}`,
+      url: `https://github.com/${owner}/${repo}`,
+      isPrivate: overrides.isPrivate ?? false,
+      owner: { login: owner },
+    },
+  };
+}
+
 test("renders open and merged PRs between markers while preserving surrounding README", async () => {
   const result = await syncReadmeWithRecentPrs({
     readme: SAMPLE_README,
     username: "AP3008",
     searchPullRequests: async () => [
-      {
-        title: "Fix input method submission in topic field",
+      makePr({
+        owner: "shuxiachai",
+        repo: "academic-commercialization-agent",
         number: 590,
-        url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/590",
         state: "MERGED",
-        repository: {
-          name: "academic-commercialization-agent",
-          nameWithOwner: "shuxiachai/academic-commercialization-agent",
-          url: "https://github.com/shuxiachai/academic-commercialization-agent",
-          isPrivate: false,
-          owner: { login: "shuxiachai" },
-        },
-      },
-      {
-        title: "Add keyboard shortcut for sidebar toggle",
+        title: "Fix input method submission in topic field",
+      }),
+      makePr({
+        owner: "octocat",
+        repo: "cool-project",
         number: 42,
-        url: "https://github.com/octocat/cool-project/pull/42",
         state: "OPEN",
-        repository: {
-          name: "cool-project",
-          nameWithOwner: "octocat/cool-project",
-          url: "https://github.com/octocat/cool-project",
-          isPrivate: false,
-          owner: { login: "octocat" },
-        },
-      },
+        title: "Add keyboard shortcut for sidebar toggle",
+      }),
     ],
   });
 
@@ -76,25 +83,6 @@ test("renders open and merged PRs between markers while preserving surrounding R
 
   assert.equal(result, expected);
 });
-
-function makePr(overrides = {}) {
-  const owner = overrides.owner ?? "external-org";
-  const repo = overrides.repo ?? "project";
-  const number = overrides.number ?? 1;
-  return {
-    title: overrides.title ?? "Improve docs",
-    number,
-    url: `https://github.com/${owner}/${repo}/pull/${number}`,
-    state: overrides.state ?? "MERGED",
-    repository: {
-      name: repo,
-      nameWithOwner: `${owner}/${repo}`,
-      url: `https://github.com/${owner}/${repo}`,
-      isPrivate: overrides.isPrivate ?? false,
-      owner: { login: owner },
-    },
-  };
-}
 
 test("excludes private repos, own repos, closed-unmerged PRs, and excluded owners/repos", async () => {
   const result = await syncReadmeWithRecentPrs({
@@ -137,7 +125,7 @@ test("caps the table at the 5 most recent qualifying PRs", async () => {
   assert.doesNotMatch(result, /PR #6/);
 });
 
-test("escapes pipes and collapses newlines in PR titles", async () => {
+test("escapes pipes, HTML tags, and collapses newlines in PR titles", async () => {
   const result = await syncReadmeWithRecentPrs({
     readme: SAMPLE_README,
     username: "AP3008",
@@ -145,14 +133,14 @@ test("escapes pipes and collapses newlines in PR titles", async () => {
       makePr({
         repo: "parser",
         number: 12,
-        title: "  feat: support A | B\r\nand   C  ",
+        title: "  feat: support <T> | B \\| </div>\r\nand   C  ",
       }),
     ],
   });
 
   assert.match(
     result,
-    /\| \[parser\]\(https:\/\/github\.com\/external-org\/parser\) \| feat: support A \\\| B and C \| Merged \| \[PR #12\]\(https:\/\/github\.com\/external-org\/parser\/pull\/12\) \|/,
+    /\| \[parser\]\(https:\/\/github\.com\/external-org\/parser\) \| feat: support &lt;T&gt; &#124; B \\&#124; &lt;\/div&gt; and C \| Merged \| \[PR #12\]\(https:\/\/github\.com\/external-org\/parser\/pull\/12\) \|/,
   );
 });
 

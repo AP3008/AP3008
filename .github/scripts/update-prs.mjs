@@ -27,7 +27,6 @@ const SEARCH_PRS_QUERY = `
           number
           url
           state
-          createdAt
           repository {
             name
             nameWithOwner
@@ -44,7 +43,12 @@ const SEARCH_PRS_QUERY = `
 `;
 
 function escapeTableCell(text) {
-  return text.replace(/\s+/g, " ").trim().replaceAll("|", "\\|");
+  return text
+    .replace(/\s+/g, " ")
+    .trim()
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("|", "&#124;");
 }
 
 function formatPrRow(pr) {
