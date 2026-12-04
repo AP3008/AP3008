@@ -88,11 +88,11 @@
 
 | Project | Contribution | Status | Pull Request |
 | :--- | :--- | :--- | :--- |
+| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Clear passwords from the admin console when its dialogs close | Open | [PR #729](https://github.com/shuxiachai/academic-commercialization-agent/pull/729) |
 | [kana-dojo](https://github.com/lingdojo/kana-dojo) | feat(content): added new japanese idiom | Open | [PR #35033](https://github.com/lingdojo/kana-dojo/pull/35033) |
 | [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Let Enter confirm input method text in the topic field | Merged | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590) |
 | [Watchtower](https://github.com/kmodabber/Watchtower) | WT-78: device page | Merged | [PR #31](https://github.com/kmodabber/Watchtower/pull/31) |
 | [BalloonsTD_Turret](https://github.com/Western-University-CSUS/BalloonsTD_Turret) | Add Phase 1 ROADMAP and shared research notes | Merged | [PR #6](https://github.com/Western-University-CSUS/BalloonsTD_Turret/pull/6) |
-| [BalloonsTD_Turret](https://github.com/Western-University-CSUS/BalloonsTD_Turret) | Add Benchmark and Live threshold to GLOSSARY.md | Merged | [PR #5](https://github.com/Western-University-CSUS/BalloonsTD_Turret/pull/5) |
 
 <!-- RECENT_PRS:END -->
 
