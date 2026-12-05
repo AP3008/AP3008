@@ -88,7 +88,7 @@
 
 | Project | Contribution | Status | Pull Request |
 | :--- | :--- | :--- | :--- |
-| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Clear passwords from the admin console when its dialogs close | Open | [PR #729](https://github.com/shuxiachai/academic-commercialization-agent/pull/729) |
+| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Clear passwords from the admin console when its dialogs close | Merged | [PR #729](https://github.com/shuxiachai/academic-commercialization-agent/pull/729) |
 | [kana-dojo](https://github.com/lingdojo/kana-dojo) | feat(content): added new japanese idiom | Open | [PR #35033](https://github.com/lingdojo/kana-dojo/pull/35033) |
 | [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Let Enter confirm input method text in the topic field | Merged | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590) |
 | [Watchtower](https://github.com/kmodabber/Watchtower) | WT-78: device page | Merged | [PR #31](https://github.com/kmodabber/Watchtower/pull/31) |
