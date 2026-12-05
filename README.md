@@ -74,9 +74,9 @@
 
 <div align="center">
 
-| Project | Contribution | Pull Request |
-| :--- | :--- | :--- |
-| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | Bug submitting input method in topic field | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590) |
+| Project | Pull Request |
+| :--- | :--- |
+| [academic-commercialization-agent](https://github.com/shuxiachai/academic-commercialization-agent) | [PR #590](https://github.com/shuxiachai/academic-commercialization-agent/pull/590), [PR #729](https://github.com/shuxiachai/academic-commercialization-agent/pull/729) |
 
 </div>
 
